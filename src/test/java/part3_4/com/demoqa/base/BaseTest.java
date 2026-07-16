@@ -2,6 +2,7 @@ package part3_4.com.demoqa.base;
 
 import com.demoqa.pages.HomePage;
 import com.base.BasePage;
+import lombok.Getter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
@@ -9,6 +10,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import util.Utility;
 
+@Getter
 public class BaseTest {
     private WebDriver webDriver;
     protected BasePage basePage;
@@ -37,4 +39,6 @@ public class BaseTest {
         BasePage.delay(5);
         webDriver.quit();
     }
+
+
 }
