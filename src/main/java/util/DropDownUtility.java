@@ -1,0 +1,35 @@
+package util;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
+
+public class DropDownUtility extends Utility {
+    private static Select findDropDown(By dropDownLocator){
+        return new Select(driver.findElement(dropDownLocator));
+    }
+
+    public static void selectByVisibleText(By locator, String text){
+        findDropDown(locator).selectByVisibleText(text);
+    }
+
+     public static void selectByIndex(By locator, int index){
+        findDropDown(locator).selectByIndex(index);
+    }
+
+     public static void selectByValue(By locator, String value){
+        findDropDown(locator).selectByValue(value);
+    }
+
+    public static void deselectByValue(By locator, String value){
+        findDropDown(locator).deselectByValue(value);
+    }
+
+    public static List<String> getAllSelectedOptions(By locator){
+        List<WebElement> lstOptionsSelected = findDropDown(locator).getAllSelectedOptions();
+        return lstOptionsSelected.stream().map(w -> w.getText()).toList();
+    }
+
+}
