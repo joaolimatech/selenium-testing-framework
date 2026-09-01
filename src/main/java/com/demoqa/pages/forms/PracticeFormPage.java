@@ -11,6 +11,7 @@ public class PracticeFormPage extends FormsPage {
     private By sportsCheckBoxButton = By.id("hobbies-checkbox-1");
     private By readingCheckBoxButton = By.id("hobbies-checkbox-2");
     private By musicCheckBoxButton = By.id("hobbies-checkbox-3");
+    private By submitButton = By.id("submit");
 
     public void clickFemaleRadioButton() {
         JavascriptUtility.scrollToElementJS(this.femaleRadioButton);
@@ -68,5 +69,10 @@ public class PracticeFormPage extends FormsPage {
 
     public boolean isReadingSelected(){
         return find(this.readingCheckBoxButton).isSelected();
+    }
+
+    public void clickSubmitButton(){
+        JavascriptUtility.scrollToElementJS(submitButton);
+        click(submitButton);
     }
 }

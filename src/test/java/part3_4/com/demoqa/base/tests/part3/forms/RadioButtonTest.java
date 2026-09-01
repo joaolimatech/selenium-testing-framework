@@ -10,7 +10,7 @@ public class RadioButtonTest extends BaseTest {
 
     @Test
     public void testRadioButton(){
-        PracticeFormPage practiceFormPage =  homePage.goToForms().clickPracticeForm();
+        PracticeFormPage practiceFormPage =  homePage.goToForms().goToPracticeForm();
         practiceFormPage.clickFemaleRadioButton();
         boolean femaleButtonSeleccted = practiceFormPage.isFemaleRadioButtonSelected();
         Assert.assertTrue(femaleButtonSeleccted, "\nFemale radio button not selected");

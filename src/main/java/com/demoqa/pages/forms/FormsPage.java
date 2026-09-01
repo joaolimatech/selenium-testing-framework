@@ -7,7 +7,7 @@ import util.JavascriptUtility;
 public class FormsPage extends HomePage {
     private By practiceForm = By.xpath("//li[@id='item-0']//span[text()='Practice Form']");
 
-    public PracticeFormPage clickPracticeForm(){
+    public PracticeFormPage goToPracticeForm(){
         JavascriptUtility.scrollToElementJS(this.practiceForm);
         click(this.practiceForm);
         return new PracticeFormPage();
